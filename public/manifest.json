@@ -1,0 +1,17 @@
+{
+  "name": "Sticker Maker PWA",
+  "short_name": "Stickers",
+  "description": "Crie suas figurinhas para WhatsApp de forma fácil e rápida.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#7c4dff",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3655/3655113.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
