@@ -39,6 +39,33 @@ export function PackDetail() {
     }
   };
 
+  const shareSticker = async (stickerData, e) => {
+    e.stopPropagation();
+    if (!navigator.share) {
+      alert('Compartilhamento não suportado. Use um navegador moderno (Safari no iPhone ou Chrome no Android).');
+      return;
+    }
+
+    try {
+      // Create a blob from base64
+      const response = await fetch(stickerData);
+      const blob = await response.blob();
+      const file = new File([blob], 'sticker.webp', { type: 'image/webp' });
+
+      // Check if files can be shared
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'Nova Figurinha',
+        });
+      } else {
+        alert('Seu navegador não permite compartilhar arquivos diretamente.');
+      }
+    } catch (err) {
+      console.error('Erro ao compartilhar:', err);
+    }
+  };
+
   const exportPack = async () => {
     if (stickers.length === 0) return alert('Adicione figurinhas primeiro!');
     
@@ -100,17 +127,24 @@ export function PackDetail() {
             onClick={() => navigate(`/editor/${id}/${s.id}`)}
           >
             <img src={s.data} alt={`Sticker ${index}`} className="w-full h-full object-contain" />
-            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-wrap items-center justify-center gap-1.5 p-1">
               <button 
                 onClick={(e) => { e.stopPropagation(); setTrayIcon(s.data); }}
-                className="p-2 bg-accent text-white rounded-lg hover:bg-accent-hover"
-                title="Definir como Ícone do Pack"
+                className="p-2 bg-accent text-white rounded-lg hover:bg-accent-hover transform active:scale-90 transition-transform"
+                title="Símbolo do Pack"
               >
                 <LayoutGrid size={14} />
               </button>
               <button 
+                onClick={(e) => shareSticker(s.data, e)}
+                className="p-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transform active:scale-90 transition-transform"
+                title="Enviar p/ WhatsApp"
+              >
+                <Share2 size={14} />
+              </button>
+              <button 
                 onClick={(e) => removeSticker(s.id, e)}
-                className="p-2 bg-danger text-white rounded-lg hover:bg-red-600"
+                className="p-2 bg-danger text-white rounded-lg hover:bg-red-600 transform active:scale-90 transition-transform"
               >
                 <Trash2 size={14} />
               </button>
